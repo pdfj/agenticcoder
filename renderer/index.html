@@ -1,0 +1,116 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none';" />
+<title>Agentic Coder</title>
+<link rel="stylesheet" href="styles.css" />
+
+<div id="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">◆</div>
+      <div class="brand-text">
+        <div class="brand-name">Agentic Coder</div>
+        <div class="brand-sub">Every AI, one workspace</div>
+      </div>
+    </div>
+
+    <button id="newChatBtn" class="btn btn-block">＋ New chat</button>
+
+    <div class="mode-switch" role="tablist" aria-label="Mode">
+      <button class="mode-btn active" data-mode="chat" role="tab">💬 Chat</button>
+      <button class="mode-btn" data-mode="agent" role="tab">🛠️ Agent</button>
+    </div>
+
+    <div class="field">
+      <label for="providerSelect">Provider</label>
+      <select id="providerSelect"></select>
+      <div id="providerNote" class="hint"></div>
+    </div>
+
+    <div class="field">
+      <label for="modelSelect">Model</label>
+      <div class="row">
+        <select id="modelSelect"></select>
+        <button id="refreshModelsBtn" class="btn btn-icon" title="Refresh model list from the provider">⟳</button>
+      </div>
+    </div>
+
+    <div class="field" id="workspaceField" hidden>
+      <label>Workspace</label>
+      <button id="pickFolderBtn" class="btn btn-block btn-ghost">📁 Choose project folder…</button>
+      <div id="workspacePath" class="hint mono"></div>
+    </div>
+
+    <div class="field advanced">
+      <details>
+        <summary>Advanced</summary>
+        <label for="tempRange">Temperature <span id="tempVal" class="mono">0.7</span></label>
+        <input type="range" id="tempRange" min="0" max="2" step="0.1" value="0.7" />
+        <label for="maxTokens">Max tokens</label>
+        <input type="number" id="maxTokens" min="256" max="32768" step="256" value="4096" />
+        <label class="checkline" id="autoApproveLine" hidden>
+          <input type="checkbox" id="autoApprove" />
+          Auto-approve agent commands
+        </label>
+      </details>
+    </div>
+
+    <div class="sidebar-foot">
+      <button id="settingsBtn" class="btn btn-ghost btn-block">⚙️ API Keys &amp; Settings</button>
+      <div id="keyWarn" class="warn" hidden></div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div id="transcript" class="transcript">
+      <div id="welcome" class="welcome">
+        <h1>Agentic Coder</h1>
+        <p>Connect to every major AI provider with one clean interface. Pick a provider on the left,
+           add your key in <strong>Settings</strong>, and start building.</p>
+        <div class="welcome-cards" id="welcomeCards"></div>
+      </div>
+    </div>
+
+    <form id="composer" class="composer">
+      <textarea id="input" rows="1" placeholder="Ask anything…  (Enter to send, Shift+Enter for a new line)"></textarea>
+      <button type="submit" id="sendBtn" class="btn btn-send" title="Send">➤</button>
+      <button type="button" id="stopBtn" class="btn btn-stop" hidden title="Stop">■</button>
+    </form>
+  </main>
+</div>
+
+<!-- Settings modal -->
+<div id="settingsOverlay" class="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Settings">
+    <div class="modal-head">
+      <h2>API Keys &amp; Settings</h2>
+      <button id="closeSettings" class="btn btn-icon" aria-label="Close">✕</button>
+    </div>
+    <div id="encNote" class="modal-note"></div>
+    <p class="modal-intro">
+      Add your own key for each provider. Keys are encrypted with your operating system's secure
+      storage and never leave your computer. Most providers below have a genuinely free tier —
+      the note under each one tells you what's free and where to get the key.
+    </p>
+    <div id="providerList" class="provider-list"></div>
+  </div>
+</div>
+
+<!-- Approval modal -->
+<div id="approvalOverlay" class="overlay" hidden>
+  <div class="modal modal-sm" role="dialog" aria-modal="true" aria-label="Approve command">
+    <div class="modal-head"><h2>Run this command?</h2></div>
+    <p class="modal-intro">The agent wants to run a shell command in your workspace:</p>
+    <pre id="approvalCmd" class="approval-cmd mono"></pre>
+    <div class="modal-actions">
+      <button id="denyBtn" class="btn btn-ghost">Deny</button>
+      <button id="allowBtn" class="btn">Allow</button>
+    </div>
+  </div>
+</div>
+
+<script src="markdown.js"></script>
+<script src="app.js"></script>

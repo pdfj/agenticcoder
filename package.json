@@ -1,0 +1,57 @@
+{
+  "name": "agentic-coder",
+  "productName": "Agentic Coder",
+  "version": "1.0.0",
+  "description": "A clean, cross-platform desktop app that connects to every major AI provider through one unified interface. Bring your own API keys (most have free tiers), chat, and run an agentic coding assistant over a local workspace.",
+  "author": "Agentic Coder",
+  "license": "MIT",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist": "electron-builder",
+    "dist:dir": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.agenticcoder.app",
+    "productName": "Agentic Coder",
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.developer-tools"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Development"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "agent",
+    "coding",
+    "openai",
+    "anthropic",
+    "gemini",
+    "groq",
+    "electron",
+    "desktop"
+  ]
+}
